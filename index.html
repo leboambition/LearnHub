@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - E-Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Login Page Styles */
+        #loginPage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4a6ee0, #6a4de0);
+        }
+
+        .login-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #4a6ee0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Main App Styles (Hidden by default) */
+        #mainApp {
+            display: none;
+        }
+
+        header {
+            background-color: #4a6ee0;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: white;
+            color: #4a6ee0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #4a6ee0, #6a4de0);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 2rem 0;
+            color: #333;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .course-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background-color: #4a6ee0;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #3a5ecf;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #4a6ee0;
+            color: #4a6ee0;
+        }
+
+        .btn-outline:hover {
+            background-color: #4a6ee0;
+            color: white;
+        }
+
+        .btn-complete {
+            background-color: #4CAF50;
+        }
+
+        .btn-complete:hover {
+            background-color: #3d8b40;
+        }
+
+        .btn-completed {
+            background-color: #8BC34A;
+            cursor: default;
+        }
+
+        .btn-completed:hover {
+            background-color: #8BC34A;
+            transform: none;
+        }
+
+        .course-detail {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .course-detail-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .course-detail-image {
+            flex: 1;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+        }
+
+        .course-detail-info {
+            flex: 2;
+        }
+
+        .course-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .course-detail-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #4a6ee0;
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        .modules-list {
+            margin-top: 2rem;
+        }
+
+        .module-item {
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-check {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .module-check.checked {
+            background-color: #4CAF50;
+            border-color: #4CAF50;
+            color: white;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4a6ee0;
+            box-shadow: 0 0 0 2px rgba(74, 110, 224, 0.1);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.8rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            border-bottom-color: #4a6ee0;
+            color: #4a6ee0;
+            font-weight: 600;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .back-btn {
+            margin-bottom: 1.5rem;
+        }
+
+        .completion-status {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f0f8ff;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .demo-credentials {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .demo-credentials h4 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .course-detail-header {
+                flex-direction: column;
+            }
+            
+            .course-detail-image {
+                height: 200px;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .login-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page (Shown First) -->
+    <div id="loginPage">
+        <div class="login-container">
+            <div class="login-logo">LearnHub</div>
+            <h2 class="login-title">Welcome Back</h2>
+            <p class="login-subtitle">Sign in to continue your learning journey</p>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab">Login</div>
+                <div class="auth-tab" id="signupTab">Sign Up</div>
+            </div>
+            
+            <div class="auth-form active" id="loginForm">
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-bottom: 1rem;">Login</button>
+                </form>
+            </div>
+            
+            <div class="auth-form" id="signupForm">
+                <form id="signupFormElement">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" class="form-control" id="signupName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" class="form-control" id="signupEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" class="form-control" id="signupPassword" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <input type="password" class="form-control" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-bottom: 1rem;">Sign Up</button>
+                </form>
+            </div>
+
+            <div class="demo-credentials">
+                <h4>Demo Credentials (for testing):</h4>
+                <p>Any email and password will work!</p>
+                <p>Try: student@learnhub.com / anypassword</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden until login) -->
+    <div id="mainApp">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <nav>
+                    <div class="logo">LearnHub</div>
+                    <div class="nav-links">
+                        <a href="#" id="homeLink">Home</a>
+                        <a href="#">My Courses</a>
+                        <div class="user-info" id="userInfo">
+                            <div class="user-avatar" id="userAvatar">U</div>
+                            <span id="userName">User</span>
+                            <button class="btn btn-outline" id="logoutBtn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Logout</button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Expand Your Knowledge</h1>
+                <p>Discover our curated collection of courses and start your learning journey today.</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Home Page -->
+            <div id="homePage">
+                <h2 class="section-title">Available Courses</h2>
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Course Detail Page -->
+            <div id="courseDetailPage" class="hidden">
+                <button class="btn btn-outline back-btn" id="backBtn">← Back to Courses</button>
+                
+                <div class="course-detail">
+                    <div class="course-detail-header">
+                        <div class="course-detail-image" id="courseDetailImage"></div>
+                        <div class="course-detail-info">
+                            <h1 class="course-detail-title" id="courseDetailTitle"></h1>
+                            <p class="course-detail-description" id="courseDetailDescription"></p>
+                            <div class="course-meta">
+                                <span id="courseDetailDuration"></span>
+                                <span id="courseDetailLevel"></span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" id="courseProgress"></div>
+                            </div>
+                            <p id="progressText">Progress: <span id="progressPercent">0%</span></p>
+                            <button class="btn btn-complete" id="markCompleteBtn">Mark Course as Complete</button>
+                            <div class="completion-status" id="completionStatus"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="modules-list">
+                        <h3>Course Content</h3>
+                        <div id="modulesList">
+                            <!-- Modules will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 LearnHub. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Course data
+        const courses = [
+            {
+                id: 1,
+                title: "Web Development Fundamentals",
+                description: "Learn the basics of HTML, CSS, and JavaScript to build your first website.",
+                image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                duration: "4 weeks",
+                level: "Beginner",
+                modules: [
+                    { id: 1, title: "Introduction to HTML", duration: "45 min", completed: false },
+                    { id: 2, title: "CSS Styling Basics", duration: "60 min", completed: false },
+                    { id: 3, title: "JavaScript Fundamentals", duration: "75 min", completed: false },
+                    { id: 4, title: "Building Your First Website", duration: "90 min", completed: false }
+                ],
+                completed: false
+            },
+            {
+                id: 2,
+                title: "Data Science Essentials",
+                description: "Introduction to data analysis, visualization, and basic machine learning concepts.",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                duration: "6 weeks",
+                level: "Intermediate",
+                modules: [
+                    { id: 1, title: "Python for Data Science", duration: "60 min", completed: false },
+                    { id: 2, title: "Data Analysis with Pandas", duration: "75 min", completed: false },
+                    { id: 3, title: "Data Visualization", duration: "90 min", completed: false },
+                    { id: 4, title: "Introduction to Machine Learning", duration: "120 min", completed: false }
+                ],
+                completed: false
+            },
+            {
+                id: 3,
+                title: "Mobile App Development",
+                description: "Create cross-platform mobile applications using React Native.",
+                image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                duration: "8 weeks",
+                level: "Intermediate",
+                modules: [
+                    { id: 1, title: "React Native Basics", duration: "60 min", completed: false },
+                    { id: 2, title: "Navigation and UI Components", duration: "75 min", completed: false },
+                    { id: 3, title: "State Management", duration: "90 min", completed: false },
+                    { id: 4, title: "Working with APIs", duration: "75 min", completed: false },
+                    { id: 5, title: "Publishing Your App", duration: "60 min", completed: false }
+                ],
+                completed: false
+            }
+        ];
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const mainApp = document.getElementById('mainApp');
+        const homePage = document.getElementById('homePage');
+        const courseDetailPage = document.getElementById('courseDetailPage');
+        const coursesGrid = document.getElementById('coursesGrid');
+        const backBtn = document.getElementById('backBtn');
+        const homeLink = document.getElementById('homeLink');
+        const courseDetailTitle = document.getElementById('courseDetailTitle');
+        const courseDetailDescription = document.getElementById('courseDetailDescription');
+        const courseDetailImage = document.getElementById('courseDetailImage');
+        const courseDetailDuration = document.getElementById('courseDetailDuration');
+        const courseDetailLevel = document.getElementById('courseDetailLevel');
+        const modulesList = document.getElementById('modulesList');
+        const markCompleteBtn = document.getElementById('markCompleteBtn');
+        const completionStatus = document.getElementById('completionStatus');
+        const courseProgress = document.getElementById('courseProgress');
+        const progressPercent = document.getElementById('progressPercent');
+
+        // Login elements
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const loginFormElement = document.getElementById('loginFormElement');
+        const signupFormElement = document.getElementById('signupFormElement');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+
+        // Current selected course and user state
+        let currentCourse = null;
+        let currentUser = null;
+
+        // Initialize the app
+        function init() {
+            checkLoginStatus();
+            setupEventListeners();
+        }
+
+        // Check if user is already logged in
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainApp();
+            } else {
+                showLoginPage();
+            }
+        }
+
+        // Show login page
+        function showLoginPage() {
+            loginPage.style.display = 'flex';
+            mainApp.style.display = 'none';
+        }
+
+        // Show main application
+        function showMainApp() {
+            loginPage.style.display = 'none';
+            mainApp.style.display = 'block';
+            updateUIForUser();
+            renderCourses();
+        }
+
+        // Update UI when user logs in
+        function updateUIForUser() {
+            if (currentUser) {
+                userName.textContent = currentUser.name;
+                userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+            }
+        }
+
+        // Render courses to the grid
+        function renderCourses() {
+            coursesGrid.innerHTML = '';
+            
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <div class="course-image" style="background-image: url('${course.image}')"></div>
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-description">${course.description}</p>
+                        <div class="course-meta">
+                            <span>${course.duration}</span>
+                            <span>${course.level}</span>
+                        </div>
+                        <button class="btn view-course-btn" data-id="${course.id}">View Course</button>
+                    </div>
+                `;
+                
+                coursesGrid.appendChild(courseCard);
+            });
+            
+            // Add event listeners to view course buttons
+            document.querySelectorAll('.view-course-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const courseId = parseInt(e.target.getAttribute('data-id'));
+                    openCourseDetail(courseId);
+                });
+            });
+        }
+
+        // Open course detail page
+        function openCourseDetail(courseId) {
+            currentCourse = courses.find(course => course.id === courseId);
+            
+            if (!currentCourse) return;
+            
+            // Update course detail page
+            courseDetailTitle.textContent = currentCourse.title;
+            courseDetailDescription.textContent = currentCourse.description;
+            courseDetailImage.style.backgroundImage = `url('${currentCourse.image}')`;
+            courseDetailDuration.textContent = `Duration: ${currentCourse.duration}`;
+            courseDetailLevel.textContent = `Level: ${currentCourse.level}`;
+            
+            // Render modules
+            renderModules();
+            
+            // Update progress
+            updateProgress();
+            
+            // Show course detail page and hide home page
+            homePage.classList.add('hidden');
+            courseDetailPage.classList.remove('hidden');
+        }
+
+        // Render modules for the current course
+        function renderModules() {
+            if (!currentCourse) return;
+            
+            modulesList.innerHTML = '';
+            
+            currentCourse.modules.forEach(module => {
+                const moduleItem = document.createElement('div');
+                moduleItem.className = 'module-item';
+                moduleItem.innerHTML = `
+                    <div>
+                        <h4>${module.title}</h4>
+                        <span>${module.duration}</span>
+                    </div>
+                    <div class="module-check ${module.completed ? 'checked' : ''}" data-module-id="${module.id}">
+                        ${module.completed ? '✓' : ''}
+                    </div>
+                `;
+                modulesList.appendChild(moduleItem);
+            });
+            
+            // Add event listeners to module checkboxes
+            document.querySelectorAll('.module-check').forEach(check => {
+                check.addEventListener('click', (e) => {
+                    const moduleId = parseInt(e.target.getAttribute('data-module-id'));
+                    toggleModuleCompletion(moduleId);
+                });
+            });
+        }
+
+        // Toggle module completion status
+        function toggleModuleCompletion(moduleId) {
+            if (!currentCourse) return;
+            
+            const module = currentCourse.modules.find(m => m.id === moduleId);
+            if (module) {
+                module.completed = !module.completed;
+                renderModules();
+                updateProgress();
+            }
+        }
+
+        // Update course progress
+        function updateProgress() {
+            if (!currentCourse) return;
+            
+            const completedModules = currentCourse.modules.filter(module => module.completed).length;
+            const totalModules = currentCourse.modules.length;
+            const progress = (completedModules / totalModules) * 100;
+            
+            courseProgress.style.width = `${progress}%`;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+            
+            // Update mark as complete button
+            if (progress === 100) {
+                markCompleteBtn.textContent = "Course Completed";
+                markCompleteBtn.classList.remove('btn-complete');
+                markCompleteBtn.classList.add('btn-completed');
+                markCompleteBtn.disabled = true;
+                completionStatus.innerHTML = '<p>Congratulations! You have completed this course.</p>';
+            } else {
+                markCompleteBtn.textContent = "Mark Course as Complete";
+                markCompleteBtn.classList.add('btn-complete');
+                markCompleteBtn.classList.remove('btn-completed');
+                markCompleteBtn.disabled = false;
+                completionStatus.innerHTML = '';
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Back button
+            backBtn.addEventListener('click', () => {
+                courseDetailPage.classList.add('hidden');
+                homePage.classList.remove('hidden');
+                renderCourses();
+            });
+            
+            // Home link
+            homeLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                courseDetailPage.classList.add('hidden');
+                homePage.classList.remove('hidden');
+            });
+            
+            // Mark as complete button
+            markCompleteBtn.addEventListener('click', () => {
+                if (!currentCourse) return;
+                
+                // Mark all modules as completed
+                currentCourse.modules.forEach(module => {
+                    module.completed = true;
+                });
+                
+                // Mark course as completed
+                currentCourse.completed = true;
+                
+                renderModules();
+                updateProgress();
+            });
+
+            // Auth modal tabs
+            loginTab.addEventListener('click', () => {
+                loginTab.classList.add('active');
+                signupTab.classList.remove('active');
+                loginForm.classList.add('active');
+                signupForm.classList.remove('active');
+            });
+
+            signupTab.addEventListener('click', () => {
+                signupTab.classList.add('active');
+                loginTab.classList.remove('active');
+                signupForm.classList.add('active');
+                loginForm.classList.remove('active');
+            });
+
+            // Form submissions
+            loginFormElement.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // Simple validation
+                if (email && password) {
+                    // For demo purposes, any email/password works
+                    currentUser = {
+                        name: email.split('@')[0],
+                        email: email
+                    };
+                    
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showMainApp();
+                    loginFormElement.reset();
+                } else {
+                    alert('Please fill in all fields');
+                }
+            });
+
+            signupFormElement.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('signupConfirmPassword').value;
+                
+                // Simple validation
+                if (name && email && password && confirmPassword) {
+                    if (password !== confirmPassword) {
+                        alert('Passwords do not match');
+                        return;
+                    }
+                    
+                    currentUser = {
+                        name: name,
+                        email: email
+                    };
+                    
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showMainApp();
+                    signupFormElement.reset();
+                } else {
+                    alert('Please fill in all fields');
+                }
+            });
+
+            // Logout functionality
+            logoutBtn.addEventListener('click', () => {
+                currentUser = null;
+                localStorage.removeItem('currentUser');
+                showLoginPage();
+                // Reset forms
+                loginFormElement.reset();
+                signupFormElement.reset();
+            });
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
